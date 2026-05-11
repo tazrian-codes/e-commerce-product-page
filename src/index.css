@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+/* import font */
+@import url('https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght,YOPQ@100..900,300&display=swap');
+
+@theme {
+  /* Primary */
+  --color-orange: rgb(255, 125, 20);
+  --color-pale-orange: rgb(255, 245, 237);
+
+  /* neutral */
+  --color-dark-blue: rgb(33, 36, 44);
+  --color-dark-grayish-blue: rgb(110, 113, 145);
+  --color-grayish-blue: rgb(175, 184, 202);
+  --color-light-grayish-blue: rgb(245, 247, 253);
+  --color-white-color: rgb(255, 255, 255);
+  --color-black-color: rgb(0, 0, 0);
+
+  /* fonts */
+  --font-family-kumbh-sans: "Kumbh Sans";
+}
