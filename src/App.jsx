@@ -5,7 +5,7 @@ import ProductBody from './assets/components/ProductBody/ProductBody'
 
 function App() {
   return (
-    <div className='min-h-screen font-family-kumbh-sans md:px-42 md:py-6'>
+    <div className='min-h-screen font-family-kumbh-sans md:px-16 lg:px-42 md:py-6'>
       <Navbar />
       <div className="line hidden md:block mt-6 mb-16 w-full h-px bg-grayish-blue"></div>
       <ProductBody />

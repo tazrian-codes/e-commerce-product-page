@@ -1,23 +1,25 @@
 import { createContext, useState } from "react";
+import products from "../images/assets";
 
 export const StoreContext = createContext(null);
 
 const StoreContextProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
 
-  const addToCart = (product) => {
+  const addToCart = (productID) => {
     setCartItems((prev) => {
-      const existingItems = prev.find((item) => item.id === product.id)
+      const existingItems = prev.find((item) => item.id === productID)
 
       if (existingItems) {
-        return prev.map((item) => 
-        item.id === product.id ? {...item, quantity: item.quantity+1} : item)
+        const updatedItem = prev.map((item) => 
+          item.id === productID
+            ? {...item, quantity: item.quantity + 1} 
+            : item
+        )
+        setCartItems(updatedItem)
       } else {
-        return [...prev, {
-          id: product.id,
-          quantity:1,
-          images: product.images
-        }]
+        const product = products.find(p=>p.id === productID)
+        setCartItems([...prev, {...product, quantity: 1}])
       }
     })
   };
@@ -26,6 +28,15 @@ const StoreContextProvider = ({ children }) => {
     setCartItems((prev) => prev.filter((item) => item.id !== productID));
   };
 
+  const increaseQuantity = (productID) => {
+    setCartItems((prev) =>
+      prev.map((item) =>
+        item.id === productID
+          ? { ...item, quantity: item.quantity + 1 }
+          : item,
+      ),
+    );
+  };
 
   const decreaseQuantity = (productID) => {
     setCartItems((prev) =>
@@ -44,15 +55,30 @@ const StoreContextProvider = ({ children }) => {
     return item ? item.quantity : 0;
   };
 
+  const getTotalQuantity = () => {
+    return cartItems.reduce((total, item) => total + item.quantity, 0);
+  };
+
+  const getTotalPrice = () => {
+    return cartItems.reduce((total, item) => total + (item.price * item.quantity), 0);
+  };
+
+  const clearCart = () => {
+    setCartItems([]);
+  };
 
   return (
     <StoreContext.Provider
       value={{
+        cartItems,
         addToCart,
         removeFromCartAtOnce,
+        increaseQuantity,
         decreaseQuantity,
         getProductQuantity,
-        cartItems,
+        getTotalQuantity,
+        getTotalPrice,
+        clearCart,
       }}
     >
       {children}

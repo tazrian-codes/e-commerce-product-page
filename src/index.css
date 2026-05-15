@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* import font */
-@import url('https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght,YOPQ@100..900,300&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght,YOPQ@100..900,300&display=swap");
 
 @theme {
   /* Primary */
@@ -18,4 +18,30 @@
 
   /* fonts */
   --font-family-kumbh-sans: "Kumbh Sans";
+}
+
+@keyframes slideRight {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideLeft {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.slide-right {
+  animation: slideRight 0.3s ease-in-out;
+}
+
+.slide-left {
+  animation: slideLeft 0.3s ease-in-out;
 }
