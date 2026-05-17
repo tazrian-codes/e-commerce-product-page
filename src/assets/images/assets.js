@@ -20,8 +20,8 @@ const products = [
     description:
       "These low-profile sneakers are your perfect casual wear companion. Featuring a durable rubber outer sole, they'll withstand everything the weather can offer.",
     mainPrice: 200,
-    discount: 50,
-    price: 125,
+    discount: 25,
+    displayImg: productImg1,
     images: [
       { thumbnail: productThumb1, mainImg: productImg1 },
       { thumbnail: productThumb2, mainImg: productImg2 },

@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import cartIcondark from "../../images/icon-cart-dark.svg";
 import { next, previous } from "../../images/assets";
+import { StoreContext } from "../../context/Context";
 
-function ProductCard({ product }) {
+function ProductCard({product}) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [slideDirection, setSlideDirection] = useState("");
-  const [quantity, setQuantity] = useState(0);
+  const {addToCart, quantity, setCartOpen, increaseQuantity, decreaseQuantity} = useContext(StoreContext)
 
   const goToPrevious = () => {
     setSelectedIndex(
@@ -77,19 +78,19 @@ function ProductCard({ product }) {
           {product.description}
         </p>
         <div className="display-price-div flex items-center gap-4 mb">
-          <span className="price font-bold text-xl">$ {product.price}</span>
+          <span className="price font-bold text-xl">$ {product.mainPrice-((product.mainPrice*product.discount)/100)}</span>
           <span className="text-center text-xs text-white bg-black rounded-md py-1 px-1.5">
-            {Math.round((product.discount / product.mainPrice) * 100)}%
+            {product.discount}%
           </span>
         </div>
         <span className="main-price-div text-sm line-through font-medium text-dark-grayish-blue mb-4">
           ${product.mainPrice}
         </span>
         <div className="buttons flex flex-col md:flex-row w-full items-center gap-2">
-          <div className="counter flex items-center justify-between font-medium text-lg bg-light-grayish-blue rounded-lg p-4 md:px-1.5 md:py-0.5 w-full md:w-32">
+          <div className="counter flex items-center justify-between font-medium text-lg bg-light-grayish-blue rounded-lg p-4 md:px-1.5 md:py-0.5 min-h-10 w-full md:w-32">
             <button
               className="minus text-orange text-center cursor-pointer hover:text-orange/50"
-              onClick={() => quantity > 0 && setQuantity(quantity - 1)}
+              onClick={() => decreaseQuantity()}
             >
               -
             </button>
@@ -97,13 +98,13 @@ function ProductCard({ product }) {
               {quantity}
             </span>
             <button
-              onClick={() => setQuantity(quantity + 1)}
+              onClick={() => increaseQuantity()}
               className="plus text-orange text-center cursor-pointer hover:text-orange/50"
             >
               +
             </button>
           </div>
-          <button className="add-to-cart flex justify-center items-center gap-3 text-dark-blue bg-orange rounded-lg cursor-pointer transition-all hover:bg-orange/50 p-4 md:px-1.5 md:py-0.5 w-full md:w-32">
+          <button onClick={(e) => {e.stopPropagation();addToCart(product.id);setCartOpen(true)}} disabled={quantity===0} className={`add-to-cart flex justify-center items-center gap-3 text-dark-blue bg-orange rounded-lg cursor-pointer transition-all hover:bg-orange/50 p-4 min-h-10 md:px-1.5 md:py-0.5 w-full md:w-32 disabled:opacity-50 disabled:cursor-not-allowed`}>
             <img src={cartIcondark} className="w-4" />
             <span className="text-dark-blue font-semibold text-sm">
               Add to cart

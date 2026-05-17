@@ -5,7 +5,12 @@ export const StoreContext = createContext(null);
 
 const StoreContextProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
+  const [quantity, setQuantity] = useState(0);
+  const [cartOpen, setCartOpen] = useState(false);
 
+  const resetQuantity = () => {
+    setQuantity(0)
+  }
   const addToCart = (productID) => {
     setCartItems((prev) => {
       const existingItems = prev.find((item) => item.id === productID)
@@ -13,41 +18,30 @@ const StoreContextProvider = ({ children }) => {
       if (existingItems) {
         const updatedItem = prev.map((item) => 
           item.id === productID
-            ? {...item, quantity: item.quantity + 1} 
+            ? {...item, quantity: item.quantity + quantity} 
             : item
         )
         setCartItems(updatedItem)
       } else {
         const product = products.find(p=>p.id === productID)
-        setCartItems([...prev, {...product, quantity: 1}])
+        setCartItems([...prev, {...product, quantity: quantity}])
       }
     })
+    resetQuantity()
   };
 
   const removeFromCartAtOnce = (productID) => {
     setCartItems((prev) => prev.filter((item) => item.id !== productID));
   };
 
-  const increaseQuantity = (productID) => {
-    setCartItems((prev) =>
-      prev.map((item) =>
-        item.id === productID
-          ? { ...item, quantity: item.quantity + 1 }
-          : item,
-      ),
-    );
+  const increaseQuantity = () => {
+    setQuantity(quantity+1)
   };
 
-  const decreaseQuantity = (productID) => {
-    setCartItems((prev) =>
-      prev
-        .map((item) =>
-          item.id === productID
-            ? { ...item, quantity: item.quantity - 1 }
-            : item,
-        )
-        .filter((item) => item.quantity > 0),
-    );
+  const decreaseQuantity = () => {
+    if(quantity>0){
+      setQuantity(quantity-1)
+    }
   };
 
   const getProductQuantity = (productID) => {
@@ -79,6 +73,10 @@ const StoreContextProvider = ({ children }) => {
         getTotalQuantity,
         getTotalPrice,
         clearCart,
+        quantity,
+        setQuantity,
+        cartOpen,
+        setCartOpen
       }}
     >
       {children}
