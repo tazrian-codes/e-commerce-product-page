@@ -7,6 +7,7 @@ const StoreContextProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
   const [quantity, setQuantity] = useState(0);
   const [cartOpen, setCartOpen] = useState(false);
+  const [imgOpen, setImgOpen] = useState(false);
 
   const resetQuantity = () => {
     setQuantity(0)
@@ -76,7 +77,9 @@ const StoreContextProvider = ({ children }) => {
         quantity,
         setQuantity,
         cartOpen,
-        setCartOpen
+        setCartOpen,
+        imgOpen,
+        setImgOpen
       }}
     >
       {children}

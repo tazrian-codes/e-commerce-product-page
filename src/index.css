@@ -22,19 +22,23 @@
 
 @keyframes slideRight {
   from {
-    transform: translateX(-100%);
+    transform: translateX(-80%);
+    opacity:0.5;
   }
   to {
     transform: translateX(0);
+    opacity:1;
   }
 }
 
 @keyframes slideLeft {
   from {
-    transform: translateX(100%);
+    transform: translateX(8 0%);
+    opcaity:0.5;
   }
   to {
     transform: translateX(0);
+    opacity:1;
   }
 }
 

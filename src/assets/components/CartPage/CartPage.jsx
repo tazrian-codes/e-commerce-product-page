@@ -41,6 +41,7 @@ export default function CartPage() {
                 <img
                   onClick={() => removeFromCartAtOnce(product.id)}
                   src="/src/assets/images/icon-delete.svg"
+                  className="cursor-pointer"
                 />
               </div>
             </div>
@@ -50,7 +51,13 @@ export default function CartPage() {
             <p className="text-xl text-grayish-blue">Cart is empty</p>
           </div>
         )}
-        <div className="checkout bg-orange text-dark-blue font-bold text-center p-2 rounded-lg my-5">Checkout</div>
+        {cartItems.length > 0 ? (
+          <div className="checkout bg-orange text-dark-blue font-bold text-center p-2 rounded-lg my-5">
+            Checkout
+          </div>
+        ) : (
+          ""
+        )}
       </div>
     </div>
   );
